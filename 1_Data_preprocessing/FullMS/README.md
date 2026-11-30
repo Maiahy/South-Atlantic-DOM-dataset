@@ -14,8 +14,8 @@ The preprocessing workflow includes the following steps:
 
 The workflow is implemented in R and is provided in the following scripts:
 
-- `2_FullMS_datapreprocessing.R`: main preprocessing workflow for the full-scan dataset.
-- `2_Peak_picking_quality_metrics.R`: assessment of chromatographic peak quality.
+- `FullMS_datapreprocessing.R`: main preprocessing workflow for the full-scan dataset.
+- `Peak_picking_quality_metrics.R`: assessment of chromatographic peak quality.
 
 ## Input data
 
