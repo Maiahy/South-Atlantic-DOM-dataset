@@ -12,10 +12,9 @@ The preprocessing workflow includes the following steps:
 4. Peak grouping and subsequent data processing.
 5. Quality control and generation of intermediate and final feature tables.
 
-The workflow is implemented in R and is provided in the following scripts:
+The workflow is implemented in R and is provided in the following script:
 
-- `FullMS_datapreprocessing.R`: main preprocessing workflow for the full-scan dataset.
-- `Peak_picking_quality_metrics.R`: assessment of chromatographic peak quality.
+- `DDA_datapreprocessing.R`: main preprocessing workflow for the full-scan dataset.
 
 ## Input data
 
