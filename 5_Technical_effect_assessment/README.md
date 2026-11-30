@@ -16,11 +16,11 @@ The workflow includes:
 
 Technical replicate assessment, outlier detection, and comparison of PCoA structures before and after filtering or averaging replicates.
 
-### Operator A alone.R
+### 2_Operator_A_alone.R
 
 Evaluation of technical and environmental covariates using only samples processed by operator A.
 
-### Operator B alone.R
+### Operator_B_alone.R
 
 Evaluation of technical and environmental covariates using only samples processed by operator B.
 
