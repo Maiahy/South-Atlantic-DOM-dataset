@@ -16,11 +16,10 @@ The workflow is implemented in R and is provided in the following scripts:
 
 - `2_FullMS_datapreprocessing.R`: main preprocessing workflow for the full-scan dataset.
 - `2_Peak_picking_quality_metrics.R`: assessment of chromatographic peak quality.
-- `Camera.R`: additional analysis of isotopic and adduct relationships.
 
 ## Input data
 
-The original centroided mass spectrometry files and the metadata files `Metadata.txt` are publicly available through MetaboLights:
+The original centroided mass spectrometry files and the metadata file `Metadata.txt` are publicly available through MetaboLights:
 
 https://www.ebi.ac.uk/metabolights/MTBLS14508
 
