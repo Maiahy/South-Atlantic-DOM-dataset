@@ -25,6 +25,8 @@
 #remotes::install_github("https://github.com/girke-lab/ChemmineR") # You need the last version of Rtool on your path + do not download the libraries or it won't work fo some reasons...
 #install.packages("janitor")
 
+#To restore the packages used in my manuscript:
+renv::restore()
 
 ## Data Import and handling
 library(knitr)
