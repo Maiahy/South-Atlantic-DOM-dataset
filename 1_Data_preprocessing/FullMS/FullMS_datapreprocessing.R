@@ -71,7 +71,7 @@ base_path <- here()
 
 #Define sub-paths
 raw_data_path <- file.path(base_path, "1_Raw_data")
-metadata_path <- file.path(base_path, "Metadata_final_with_operators.txt")
+metadata_path <- file.path(base_path, "Metadata.txt")
 out_path <- file.path(base_path, "2_Output_files")
 env_path <- file.path(out_path, "1_Environments")
 plot_path <- file.path(out_path, "2_Quality_plots")
@@ -566,7 +566,7 @@ eic_Stachydrine <- chromatogram(mse1, mz = 	144.10 + c(-0.01, 0.01),
                                 rt = 60.84 + c(-60, 60))
 #homocysteine
 eic_homocysteine <- chromatogram(mse1, mz = 	385.13 + c(-0.01, 0.01),
-                               rt = 72.68 + c(-60, 60))
+                                 rt = 72.68 + c(-60, 60))
 #Guanine
 eic_Guanine <- chromatogram(mse1, mz = 	152.06 + c(-0.01, 0.01),
                             rt = 110.74 + c(-60, 60))
@@ -787,18 +787,18 @@ write.csv(injection_order_df, file = file.path(out_path, paste0("Injection_order
 
 #Grouping
 mse1 <- groupChromPeaks(mse1, param = PeakDensityParam(
-    sampleGroups = sampleData(mse1)$ESSENTIAL_sample_id,
-    minFraction = 2/3,           
-    binSize = 0.02, #Rule: binSize >= max(mz * ppm / 1e6)
-    ppm = 10,
-    bw = 3))
+  sampleGroups = sampleData(mse1)$ESSENTIAL_sample_id,
+  minFraction = 2/3,           
+  binSize = 0.02, #Rule: binSize >= max(mz * ppm / 1e6)
+  ppm = 10,
+  bw = 3))
 
 #Adjust RT
 mse1 <- adjustRtime(mse1, param = PeakGroupsParam(
-                               minFraction = 0.8,
-                               subset = which(sampleData(mse1)$ESSENTIAL_sample_id == "InterbatchQC"), 
-                               subsetAdjust = "average",
-                               span = 0.6))
+  minFraction = 0.8,
+  subset = which(sampleData(mse1)$ESSENTIAL_sample_id == "InterbatchQC"), 
+  subsetAdjust = "average",
+  span = 0.6))
 
 # Save environment
 save.image(
@@ -1543,7 +1543,7 @@ dataTable <- dataTable[, !(colnames(dataTable) %in% c("peakidx"))]
 head(dataTable)
 write.table(
   dataTable,
-  "feature_table_MS1_positive1.txt",
+  "MS1_feature_table_positive.txt",
   sep = "\t",
   quote = FALSE,
   row.names = FALSE
