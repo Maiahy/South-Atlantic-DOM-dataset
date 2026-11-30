@@ -21,6 +21,16 @@ Intermediate files generated during the workflow:
 * `positions_na`
 * `normalized_by_SERRF.csv`
 
+## External function dependency
+
+The preprocessing workflows require the file `customFunctions.R`, originally developed by Johannes Rainer as part of the xcms-gnps-tools project:
+
+https://github.com/jorainer/xcms-gnps-tools
+
+The version included in this repository was accessed on 2024-11-07 and is reproduced here unchanged in order to ensure long-term reproducibility and traceability of the computational workflow used in this study.
+
+All credit for the development of `customFunctions.R` belongs to Johannes Rainer and contributors to the xcms-gnps-tools project. The file is included solely to facilitate reproducibility of the analyses presented in this repository.
+
 Output files:
 
 * `0_final_feature_table_after_SERRF_RSD20.txt`
