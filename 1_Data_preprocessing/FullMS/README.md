@@ -48,11 +48,13 @@ Intermediate files, quality control plots and processed data products are genera
 
 The resulting full-scan feature table is subsequently used in the correspondence analysis with the DDA dataset. This step is described in the `2_Correspondance_DDA_fullMS` directory.
 
-External function dependency
+## External function dependency
 
-The preprocessing workflow requires the file customFunctions.R, originally developed by Johannes Rainer as part of the xcms-gnps-tools project.
+The preprocessing workflows require the file `customFunctions.R`, originally developed by Johannes Rainer as part of the xcms-gnps-tools project:
+
+https://github.com/jorainer/xcms-gnps-tools
 
 The version included in this repository was accessed on 2024-11-07 and is reproduced here unchanged in order to ensure long-term reproducibility and traceability of the computational workflow used in this study.
 
-All credit for the development of customFunctions.R belongs to Johannes Rainer and contributors to the xcms-gnps-tools project. The file is included solely to facilitate reproducibility of the analyses presented in this repository.
+All credit for the development of `customFunctions.R` belongs to Johannes Rainer and contributors to the xcms-gnps-tools project. The file is included solely to facilitate reproducibility of the analyses presented in this repository.
 
