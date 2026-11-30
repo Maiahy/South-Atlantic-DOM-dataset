@@ -30,7 +30,6 @@
 library(knitr)
 library(readxl)
 library(MsExperiment)
-library(MsIO)
 library(alabaster.se)
 library(MsBackendMetaboLights)
 library(SummarizedExperiment)
