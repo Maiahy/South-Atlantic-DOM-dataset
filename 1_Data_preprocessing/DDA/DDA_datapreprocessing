@@ -1411,7 +1411,7 @@ filteredMs2Spectra <- formatSpectraForGNPS(filteredMs2Spectra)
 writeMgfData(
   filteredMs2Spectra,
   file.path(out_path,
-            "DDAms2spectra_all_for_Sirius_positive1.mgf")
+            "DDAms2spectra_all_positive.mgf")
 )
 
 #Export peak area quantification table. 
@@ -1421,7 +1421,7 @@ dataTable <- merge(featuresDef, featuresIntensities, by = 0, all = TRUE)
 dataTable <- dataTable[, !(colnames(dataTable) %in% c("peakidx"))]
 head(dataTable)
 write.table(dataTable,
-            file.path(out_path, "DDAfeature_table_positive1.txt"),
+            file.path(out_path, "DDAfeature_table_positive.txt"),
             sep = "\t", quote = FALSE, row.names = FALSE)
 
 ####    6.b) Export MS2 features (for GNPS) ####
@@ -1436,7 +1436,7 @@ filteredMs2Spectra
 filteredMs2Spectra_maxTic #We should observe less spectra
 writeMgfData(filteredMs2Spectra_maxTic,
              file.path(out_path,
-                       "DDAms2spectra_maxTic_GNPS_positive1.mgf"))
+                       "DDAms2spectra_maxTic_GNPS_positive.mgf"))
 
 ## filter data table to contain only peaks with MSMS DF[ , !(names(DF) %in% drops)]
 filteredDataTable <- dataTable[which(
@@ -1444,13 +1444,8 @@ filteredDataTable <- dataTable[which(
 head(filteredDataTable) 
 write.table(filteredDataTable,
             file.path(out_path,
-                      "DDAfeature_table_xcms_onlyMS2_GNPS_positive1.txt"),
+                      "DDAfeature_table_linkedMS2_GNPS_positive.txt"),
             sep = "\t",
             quote = FALSE,
             row.names = FALSE)
 
-
-# Read metadata 
-final_table <- read.table(file.path(out_path, "DDAfeature_table_positive1.txt"),
-                        sep = "\t") %>%
-  row_to_names(row_number = 1) 
