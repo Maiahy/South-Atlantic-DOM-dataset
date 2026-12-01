@@ -29,7 +29,6 @@
 renv::restore()
 
 #Loading of the packages:
-library(xcms)
 library(RColorBrewer)
 library(pander)
 library(magrittr)
