@@ -1,24 +1,15 @@
 
 ####1) Preparation of the data ####
 
-
+#Environment:
 library(here)
+library(dplyr)
+library(data.table)
 base_path <- here()
-input_path <- file.path(
-  base_path,
-  "6_Data_cleaning",
-  "3_Files_after_cleaning"
-)
-output_path <- file.path(
-  base_path,
-  "7_Data_validation"
-)
-preprocessing_path <- file.path(
-  base_path,
-  "2_Data_preprocessing",
-  "2_Output_files"
-)
-
+input_path  <- file.path(base_path, "1_Input")
+output_path <- file.path(base_path, "2_Output")
+dir.create(output_path, recursive = TRUE, showWarnings = FALSE)
+dir.create(input_path, recursive = TRUE, showWarnings = FALSE)
 
 library(pander)
 library(magrittr)
@@ -35,14 +26,51 @@ library(vegan)
 library(writexl)
 library(patchwork)
 
-load(
+#Download the filtered and imputed feature table
+options(timeout = 3600)
+download.file(
+  "https://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS14508/FILES/SUPPLEMENTARY_FILES/5_Processed_files/MS1_feature_table_processed_imputed.txt",
+  destfile =   file.path(
+    input_path,
+    "MS1_feature_table_processed_imputed.txt"
+  ),
+  mode = "wb"
+)
+
+DM_i5_filtered <- fread(
   file.path(
     input_path,
-    "myEnvironment2_RSD_after_SERRF.RData"
-  )
+    "MS1_feature_table_processed_imputed.txt"
+  ),
+  sep = "\t",
+  header = TRUE,
+  data.table = FALSE,
+  check.names = FALSE
 )
 
 
+
+#Download the metadata
+options(timeout = 3600)
+download.file(
+  "https://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS14508/FILES/SUPPLEMENTARY_FILES/1_Metadata/Metadata.txt",
+  destfile =   file.path(
+    input_path,
+    "Metadata.txt"
+  ),
+  mode = "wb"
+)
+
+metadata_samples <- fread(
+  file.path(
+    input_path,
+    "Metadata.txt"
+  ),
+  sep = "\t",
+  header = TRUE,
+  data.table = FALSE,
+  check.names = FALSE
+)
 
 Metadata_variance_partition <- metadata_samples %>%
   filter(ESSENTIAL_sample_type == "Sample")
@@ -97,17 +125,29 @@ feature_table <- as.data.frame(feature_table)
 feature_table <- tibble::rownames_to_column(feature_table, "FeatureId")
 
 
-#Load RT and filtr features
+#Download the intial feature table with the RT info
+options(timeout = 3600)
+download.file(
+  "https://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS14508/FILES/SUPPLEMENTARY_FILES/2_Preprocessed_files/1_Full_MS_dataset/MS1_feature_table_positive.txt",
+  destfile =   file.path(
+    input_path,
+    "MS1_feature_table_positive.txt"
+  ),
+  mode = "wb"
+)
+
 RT_infos <- read.table(
   file.path(
-    preprocessing_path,
-    "feature_table_MS1_positive1.txt"
+    input_path,
+    "MS1_feature_table_positive.txt"
   ),
   sep = "\t",
   header = TRUE,
   row.names = 1
 ) %>%
   tibble::rownames_to_column("FeatureId")
+
+#Filter the features
 selected_features <- RT_infos$FeatureId[RT_infos$rtmed < 120 | RT_infos$rtmed > 500]
 feature_table_filtered <- feature_table[!feature_table$FeatureId %in% selected_features, ]
 feature_table_filtered <- t(feature_table_filtered)
