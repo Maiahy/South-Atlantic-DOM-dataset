@@ -7,6 +7,8 @@
 if (!require("BiocManager", quietly = TRUE))
   install.packages("BiocManager")
 
+#To restore the packages used in my manuscript:
+renv::restore()
 
 #Prepare your environment
 library(here)
