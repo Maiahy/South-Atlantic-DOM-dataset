@@ -3,19 +3,9 @@
 #Environment:
 library(here)
 base_path <- here()
-
-preprocessing_path <- file.path(
-  base_path,
-  "2_Data_preprocessing",
-  "2_Output_files"
-)
-# Expected objects:
-# DM_i5_filtered
-# metadata_samples
-# feature_annotation
-
-input_path  <- file.path(base_path, "6_Data_cleaning", "3_Files_after_cleaning")
-output_path <- file.path(base_path, "7_Data_validation")
+input_path  <- file.path(base_path, "1_Input")
+output_path <- file.path(base_path, "2_Output")
+dir.create(input_path, recursive = TRUE, showWarnings = FALSE)
 dir.create(output_path, recursive = TRUE, showWarnings = FALSE)
 #Loading of the packages:
 
@@ -26,18 +16,60 @@ library(tidyverse)
 library(readxl)
 library(tidyr)
 library(dplyr)
-library("variancePartition")
 library(janitor)
+library(mdatools)
+library(plotly)
+library(viridis)
+library(vegan)
+library(writexl)
+library(patchwork)
 
-load(file.path(
-  input_path,
-  "myEnvironment2_RSD_after_SERRF.RData"
-))
+#Download the filtered and imputed feature table
+options(timeout = 3600)
+download.file(
+  "https://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS14508/FILES/SUPPLEMENTARY_FILES/5_Processed_files/MS1_feature_table_processed_imputed.txt",
+  destfile =   file.path(
+    input_path,
+    "MS1_feature_table_processed_imputed.txt"
+  ),
+  mode = "wb"
+)
 
+DM_i5_filtered <- fread(
+  file.path(
+    input_path,
+    "MS1_feature_table_processed_imputed.txt"
+  ),
+  sep = "\t",
+  header = TRUE,
+  data.table = FALSE,
+  check.names = FALSE
+)
+
+#Download the metadata
+options(timeout = 3600)
+download.file(
+  "https://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS14508/FILES/SUPPLEMENTARY_FILES/1_Metadata/Metadata.txt",
+  destfile =   file.path(
+    input_path,
+    "Metadata.txt"
+  ),
+  mode = "wb"
+)
+
+metadata_samples <- fread(
+  file.path(
+    input_path,
+    "Metadata.txt"
+  ),
+  sep = "\t",
+  header = TRUE,
+  data.table = FALSE,
+  check.names = FALSE
+)
 
 Metadata_variance_partition <- metadata_samples %>%
   filter(ESSENTIAL_sample_type == "Sample")
-
 #Depth should be a fixed effect = continuous variable
 convert_depth <- function(x) {
   if (grepl("-", x)) {
@@ -71,7 +103,6 @@ log_transformed_data <- log2(intensity_data + 1)
 DM_i5 <- cbind(sample_names, log_transformed_data)
 
 # Extract sample names
-library(mdatools)
 sample_names <- DM_i5[, 1, drop = FALSE]
 intensity_data <- DM_i5[, -1]
 intensity_data <- as.matrix(intensity_data)
@@ -86,17 +117,28 @@ feature_table <- feature_table[-1, ]
 feature_table <- as.data.frame(feature_table)
 feature_table <- tibble::rownames_to_column(feature_table, "FeatureId")
 
-#Load RT and filtr features
+#Load RT and filter features
+options(timeout = 3600)
+download.file(
+  "https://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS14508/FILES/SUPPLEMENTARY_FILES/2_Preprocessed_files/1_Full_MS_dataset/MS1_feature_table_positive.txt",
+  destfile =   file.path(
+    input_path,
+    "MS1_feature_table_positive.txt"
+  ),
+  mode = "wb"
+)
+
 RT_infos <- read.table(
   file.path(
-    preprocessing_path,
-    "feature_table_MS1_positive1.txt"
+    input_path,
+    "MS1_feature_table_positive.txt"
   ),
   sep = "\t",
   header = TRUE,
   row.names = 1
 ) %>%
   tibble::rownames_to_column("FeatureId")
+
 selected_features <- RT_infos$FeatureId[RT_infos$rtmed < 120 | RT_infos$rtmed > 500]
 feature_table_filtered <- feature_table[!feature_table$FeatureId %in% selected_features, ]
 feature_table_filtered <- t(feature_table_filtered)
@@ -124,9 +166,6 @@ pca_matrix <- pca_input_surface %>%
   mutate(across(everything(), as.numeric)) %>%
   as.data.frame()
 
-#install.packages("vegan")
-library(vegan)
-
 bray_dist <- vegdist(pca_matrix, method = "bray")
 
 pcoa_res <- cmdscale(bray_dist, eig = TRUE, add = TRUE)
@@ -147,7 +186,7 @@ pcoa_df$sample_id <- pca_input_surface$ESSENTIAL_sample_id
 pcoa_df$file_name <- pca_input_surface$file_name
 pcoa_df$station <- pca_input_surface$ESSENTIAL_station
 pcoa_df$topical_study <- pca_input_surface$project_topical_study_label
-library(plotly)
+
 pcoa_df$technical_replicate <- pca_input_surface$technical_replicate
 
 
@@ -158,12 +197,10 @@ pcoa_df$technical_replicate <- factor(
 
 pcoa_df <- pcoa_df %>%
   arrange(sample_id, technical_replicate)
-library(plotly)
+
 colnames(metadata)
 
 ######segemnts to centroid#####
-
-library(dplyr)
 
 centroids <- pcoa_df %>%
   group_by(sample_id) %>%
@@ -174,13 +211,6 @@ centroids <- pcoa_df %>%
   )
 
 pcoa_df2 <- left_join(pcoa_df, centroids, by = "sample_id")
-
-library(plotly)
-library(viridis)
-
-
-
-
 
 ##### Is intra sample > to inter sample ####
 
@@ -204,8 +234,6 @@ ratio <- mean_intra / inter_dist
 mean_intra
 inter_dist
 ratio
-
-#adonis2(bray_dist ~ ESSENTIAL_sample_id, data = pca_input_surface)
 
 #Where are my outliers? 
 intra_dist %>%
@@ -231,8 +259,6 @@ bad_samples_info <- bad_samples %>%
   )
 
 
-library(writexl)
-
 write_xlsx(
   bad_samples,
   path = file.path(
@@ -240,7 +266,6 @@ write_xlsx(
     "Outliers.xlsx"
   )
 )
-
 
 colnames(metadata)
 bad_samples_stations = bad_samples_info %>%
@@ -269,8 +294,7 @@ n_outliers_per_operator = pca_input_surface %>%
     ratio = n_outliers / n_total
   )
 
-
-#What are these outliers in terms of topical study? 
+#Where are these outliers in terms of topical study? 
 
 bad_ratio <- bad_samples_info %>%
   count(project_topical_study_label, name = "n_bad") %>%
@@ -289,7 +313,6 @@ bad_ratio
 pcoa_df2 <- pcoa_df2 %>%
   left_join(intra_dist, by = "sample_id")
 
-library(viridis)
 p <- ggplot(pcoa_df2, aes(
   PCoA1, PCoA2,
   color = intra
@@ -472,9 +495,6 @@ pcoa_df_mean <- left_join(
   by = c("sample_id" = "ESSENTIAL_sample_id")
 )
 
-
-
-# On récupère les coordonnées de référence (non filtré)
 ref <- pcoa_df %>%
   group_by(sample_id) %>%
   summarise(
@@ -483,15 +503,15 @@ ref <- pcoa_df %>%
     .groups = "drop"
   )
 
-# Merge avec la version mean
+# Merge with the mean
 align_df <- pcoa_df_mean %>%
   left_join(ref, by = "sample_id")
 
-# Vérifier le signe via corrélation
+# Check the sign 
 cor_pc1 <- cor(align_df$PCoA1, align_df$ref_PC1, use = "complete.obs")
 cor_pc2 <- cor(align_df$PCoA2, align_df$ref_PC2, use = "complete.obs")
 
-# Flip si nécessaire
+# Flip 
 if (cor_pc1 < 0) {
   pcoa_df_mean$PCoA1 <- -pcoa_df_mean$PCoA1
 }
@@ -502,7 +522,6 @@ if (cor_pc2 < 0) {
 
 
 #pcoa_df_mean
-
 
 eig_vals_mean <- pcoa_res_mean$eig
 eig_vals_mean <- eig_vals_mean[eig_vals_mean > 0]
@@ -542,9 +561,6 @@ p_mean <- ggplot(pcoa_df_mean, aes(
   ) 
 
 p_mean
-
-
-library(patchwork)
 
 p | p_filtered | p_mean
 
@@ -683,17 +699,29 @@ p_mean_latitude
 
 p_mean_evaporation | p_mean_operator | p_mean_latitude
 
-combined_plot <- (p_mean_evaporation | p_mean_operator | p_mean_latitude) +
+#Make a plot:
+combined_plot <- (
+  p_mean_evaporation |
+    p_mean_operator |
+    p_mean_latitude
+) &
+  theme(
+    legend.position = "bottom",
+    legend.box = "horizontal"
+  )
+
+combined_plot <- combined_plot +
   plot_annotation(tag_levels = "a")
 
 ggsave(
   filename = file.path(
-    output_path,"Figure_SX_PCoA_covariants.pdf"),
+    output_path, "Figure_SX_PCoA_covariants.pdf"
+  ),
   plot = combined_plot,
-  width = 12,
+  width = 14,
   height = 5,
   device = cairo_pdf
-)
+) #Note : 2 rows were then artificially created in Adobe Illustrator
 
 
 cor(metadata$ESSENTIAL_event_latitude_N_midpoint,

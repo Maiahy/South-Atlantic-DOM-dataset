@@ -1,12 +1,18 @@
 
-#Enivronment:
+#Environment:
+
 
 library(here)
 base_path <- here()
-before_serrf_path <- file.path(base_path, "1_Files_before_SERRF")
-serrf_path        <- file.path(base_path, "2_Files_SERRF")
-output_path       <- file.path(base_path, "3_Files_after_cleaning")
+
+#To restore the packages used in my manuscript:
+renv::restore()
+
+before_serrf_path <- file.path(base_path, "3_Output_files")
+serrf_path        <- file.path(base_path, "4_Files_SERRF")
+output_path       <- file.path(base_path, "5_Files_after_cleaning")
 dir.create(output_path, recursive = TRUE, showWarnings = FALSE)
+
 
 #Loading of the packages:
 library(pander)
@@ -570,7 +576,7 @@ DM_i5_filtered$FT01719
 #Save the final table
 write.table(
   DM_i5_filtered,
-  file.path(output_path, "0_final_feature_table_after_SERRF_RSD20.txt"),
+  file.path(output_path, "MS1_feature_table_processed_imputed.txt"),
   sep = "\t",
   quote = FALSE,
   row.names = FALSE
@@ -641,7 +647,7 @@ RSD_summary_after <- RSD_summary_after %>%
 NAs <- read_tsv(
   file.path(
     before_serrf_path,
-    "positions_na"
+    "positions_na.txt"
   )
 )
 
@@ -658,16 +664,10 @@ for (i in seq_len(nrow(NAs))) {
   ] <- NA
 }
 
-head(NAs)
-head(DM_i6)
-
-DM_i6 %>%
-  filter(file_name == "20240101_MH_MALLMB02B4R1_C18_posneg_MeOH_QC_Batch4QC_R01_R1.mzML") %>%
-  select("FT17576")
 
 write.table(
   DM_i6,
-  file.path(output_path, "feature_table_SERRF_RSD20_with_NAs.txt"),
+  file.path(output_path, "MS1_feature_table_processed_withNA.txt"),
   sep = "\t",
   quote = FALSE,
   row.names = FALSE

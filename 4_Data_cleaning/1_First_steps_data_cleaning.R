@@ -47,9 +47,9 @@ register(SnowParam(7))
 library(here)
 base_path <- here()
 input_path <- file.path(base_path, "1_Input_files")
-env_path <- file.path(base_path, "2_Environments")
-plot_path <- file.path(base_path, "3_Quality_plots")
-out_path <- file.path(base_path, "4_Output_files")
+plot_path <- file.path(base_path, "2_Quality_plots")
+env_path <- file.path(base_path, "3_Output_files")
+out_path <- file.path(base_path, "3_Output_files")
 dir.create(input_path, recursive = TRUE, showWarnings = FALSE)
 dir.create(env_path, recursive = TRUE, showWarnings = FALSE)
 dir.create(plot_path, recursive = TRUE, showWarnings = FALSE)
@@ -1090,6 +1090,7 @@ write.table(
 #####8) SERRF processing ####
 
 #To run SERRF in local R:
+#Create a new directory "4_Files_SERRF", and place the "2_App_SERRF.R" inside.
 #Open the code "2_App_SERRF.R" in RStudio.
 #Then in RStudio, click Run App button.
 #Click Open in Browser. 
