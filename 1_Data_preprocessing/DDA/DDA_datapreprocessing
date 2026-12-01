@@ -6,7 +6,9 @@
 #https://pietrofranceschi.github.io/Metabolomics_lectures/
 #https://rformassspectrometry.github.io/Metabonaut/articles/a-end-to-end-untargeted-metabolomics.html
 
+#To restore the packages used in my manuscript:
 renv::restore()
+
 # Define main path
 library(here)
 install.packages("here")
