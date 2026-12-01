@@ -118,16 +118,27 @@ feature_table <- as.data.frame(feature_table)
 feature_table <- tibble::rownames_to_column(feature_table, "FeatureId")
 
 #Load RT and filter features
+options(timeout = 3600)
+download.file(
+  "https://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS14508/FILES/SUPPLEMENTARY_FILES/2_Preprocessed_files/1_Full_MS_dataset/MS1_feature_table_positive.txt",
+  destfile =   file.path(
+    input_path,
+    "MS1_feature_table_positive.txt"
+  ),
+  mode = "wb"
+)
+
 RT_infos <- read.table(
   file.path(
-    preprocessing_path,
-    "feature_table_MS1_positive1.txt"
+    input_path,
+    "MS1_feature_table_positive.txt"
   ),
   sep = "\t",
   header = TRUE,
   row.names = 1
 ) %>%
   tibble::rownames_to_column("FeatureId")
+
 selected_features <- RT_infos$FeatureId[RT_infos$rtmed < 120 | RT_infos$rtmed > 500]
 feature_table_filtered <- feature_table[!feature_table$FeatureId %in% selected_features, ]
 feature_table_filtered <- t(feature_table_filtered)
