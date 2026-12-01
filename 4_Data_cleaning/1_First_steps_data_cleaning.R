@@ -40,7 +40,7 @@ library(readxl)
 library(tidyr)
 library(dplyr)
 library(BiocParallel)
-
+library(janitor)
 
 register(SnowParam(7))
 
@@ -85,7 +85,6 @@ feature_table <- feature_table [, ! colnames(feature_table) %in%
 colnames(feature_table)
 
 #read the metadata of the samples
-library(janitor)
 options(timeout = 3600)
 download.file(
   "http://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS14508/FILES/SUPPLEMENTARY_FILES/1_Metadata/Metadata.txt",
@@ -113,12 +112,6 @@ metadata_samples %>%
   filter(str_detect(ESSENTIAL_sample_type, "QC")) %>%   # ou == "QC" si exact
   distinct(ESSENTIAL_sample_id)
 unique(metadata_samples$ESSENTIAL_sample_type)
-
-library(ggplot2)
-library(tidyverse)
-library(readxl)
-library(tidyr)
-library(dplyr)
 
 DM <- feature_table %>% 
   column_to_rownames("featureId") %>% 
@@ -251,7 +244,6 @@ DM2 %>%
   pull(ESSENTIAL_sample_id) %>%
   table()
 
-
 DM2 <- DM2 %>%
   mutate(blank_category = case_when(
     ESSENTIAL_sample_type == "Blank" & grepl("^SAMEA", ESSENTIAL_sample_id) ~ "onboard_blank",
@@ -365,7 +357,6 @@ ggplot(df_md, aes(mean, diff, color = keep)) +
   geom_hline(yintercept = 0) +
   theme_minimal()
 
-
 df_filtered <- df_md %>%
   filter(keep == TRUE)
 features_to_keep <- df_filtered$feature
@@ -391,13 +382,13 @@ df_md <- df_md %>%
                    include.lowest = TRUE))
 p_bins <- ggplot(df_md, aes(x = mean, y = diff, color = bin)) +
   geom_point(
-    alpha = 0.25,   # un peu plus léger = mieux visuellement
+    alpha = 0.25,   
     size = 1
   ) +
   
   scale_color_manual(
     values = c("#c7c72e", "#61b347", "#4bbcbe", "#579ad1", "#b97cb4"),
-    drop = FALSE   # évite de perdre une classe si vide
+    drop = FALSE   
   ) +
   
   labs(
@@ -630,16 +621,12 @@ DM_samples <- DM5 %>%
   filter(ESSENTIAL_sample_type == "Sample") %>%
   select(file_name, all_of(zero_QC_features))
 
-library(tidyr)
-
 DM_samples_long <- DM_samples %>%
   pivot_longer(
     cols = -file_name,
     names_to = "feature",
     values_to = "intensity"
   )
-
-library(ggplot2)
 
 p_zeroQC <- ggplot(DM_samples_long, aes(x = intensity)) +
   geom_density(
@@ -809,9 +796,6 @@ print(RSD_summary)
 
 sum(is.na(RSD_values)) #0
 
-##
-##
-
 #2) Let#s now collect the columns for which the value is superior to 50
 #we then consider that the variation in the QC is to high and that the features cannot being studied,
 #even after batch correction.
@@ -848,7 +832,6 @@ unique(metadata_samples$ESSENTIAL_sample_id)
 
 
 ######b)RSD of the other QCS before SERRF correction #####
-
 
 batch_qc_ids <- c("Batch1QC","Batch2QC","Batch3QC","Batch4QC")
 
