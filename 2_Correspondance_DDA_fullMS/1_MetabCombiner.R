@@ -14,6 +14,7 @@ base_path <- here()
 input_path <- file.path(base_path, "1_Input_files")
 plot_path <- file.path(base_path, "2_Quality_graphs")
 out_path <- file.path(base_path, "3_Output_files")
+dir.create(input_path, recursive = TRUE, showWarnings = FALSE)
 dir.create(plot_path, recursive = TRUE, showWarnings = FALSE)
 dir.create(out_path, recursive = TRUE, showWarnings = FALSE)
 
