@@ -2,6 +2,9 @@
 
 ####0) Data loading ####
 
+#To restore the packages used in my manuscript:
+renv::restore()
+
 #Environment:
 library(here)
 library(dplyr)
