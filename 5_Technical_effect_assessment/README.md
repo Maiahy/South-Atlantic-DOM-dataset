@@ -26,8 +26,18 @@ Evaluation of technical and environmental covariates using only samples processe
 
 ## Input files
 
-- `myEnvironment2_RSD_after_SERRF.RData`
-- `feature_table_MS1_positive1.txt`
+- `MS1_feature_table_processed_imputed.txt`
+- `Metadata.txt`
+- `MS1_feature_table_positive.txt`
+All the files are downloaded directly in the script form MetaboLights.
+
+## Output files
+
+- `PCoA_Distance_to_centroid.pdf`
+- `Figure_SX_PCoA_processing.pdf`
+- `Figure_SX_PCoA_covariantsAf.pdf`
+- `Figure_SX_PCoA_covariantsBf.pdf`
+  
 
 ## R environment and reproducibility
 
@@ -46,9 +56,4 @@ renv::restore()
 
 This will install the package versions recorded in `renv.lock` into the local project library.
 
-## Output files
 
-- `PCoA_Distance_to_centroid.pdf`
-- `Figure_SX_PCoA_processing.pdf`
-- `Figure_SX_PCoA_covariantsAf.pdf`
-- `Figure_SX_PCoA_covariantsBf.pdf`
