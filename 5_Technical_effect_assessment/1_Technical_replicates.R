@@ -17,6 +17,12 @@ library(readxl)
 library(tidyr)
 library(dplyr)
 library(janitor)
+library(mdatools)
+library(plotly)
+library(viridis)
+library(vegan)
+library(writexl)
+library(patchwork)
 
 #Download the filtered and imputed feature table
 options(timeout = 3600)
@@ -97,7 +103,6 @@ log_transformed_data <- log2(intensity_data + 1)
 DM_i5 <- cbind(sample_names, log_transformed_data)
 
 # Extract sample names
-library(mdatools)
 sample_names <- DM_i5[, 1, drop = FALSE]
 intensity_data <- DM_i5[, -1]
 intensity_data <- as.matrix(intensity_data)
@@ -150,9 +155,6 @@ pca_matrix <- pca_input_surface %>%
   mutate(across(everything(), as.numeric)) %>%
   as.data.frame()
 
-#install.packages("vegan")
-library(vegan)
-
 bray_dist <- vegdist(pca_matrix, method = "bray")
 
 pcoa_res <- cmdscale(bray_dist, eig = TRUE, add = TRUE)
@@ -173,7 +175,7 @@ pcoa_df$sample_id <- pca_input_surface$ESSENTIAL_sample_id
 pcoa_df$file_name <- pca_input_surface$file_name
 pcoa_df$station <- pca_input_surface$ESSENTIAL_station
 pcoa_df$topical_study <- pca_input_surface$project_topical_study_label
-library(plotly)
+
 pcoa_df$technical_replicate <- pca_input_surface$technical_replicate
 
 
@@ -184,12 +186,10 @@ pcoa_df$technical_replicate <- factor(
 
 pcoa_df <- pcoa_df %>%
   arrange(sample_id, technical_replicate)
-library(plotly)
+
 colnames(metadata)
 
 ######segemnts to centroid#####
-
-library(dplyr)
 
 centroids <- pcoa_df %>%
   group_by(sample_id) %>%
@@ -200,10 +200,6 @@ centroids <- pcoa_df %>%
   )
 
 pcoa_df2 <- left_join(pcoa_df, centroids, by = "sample_id")
-
-library(plotly)
-library(viridis)
-
 
 ##### Is intra sample > to inter sample ####
 
@@ -251,8 +247,6 @@ bad_samples_info <- bad_samples %>%
     by = c("sample_id" = "ESSENTIAL_sample_id")
   )
 
-
-library(writexl)
 
 write_xlsx(
   bad_samples,
@@ -308,7 +302,6 @@ bad_ratio
 pcoa_df2 <- pcoa_df2 %>%
   left_join(intra_dist, by = "sample_id")
 
-library(viridis)
 p <- ggplot(pcoa_df2, aes(
   PCoA1, PCoA2,
   color = intra
@@ -557,9 +550,6 @@ p_mean <- ggplot(pcoa_df_mean, aes(
   ) 
 
 p_mean
-
-
-library(patchwork)
 
 p | p_filtered | p_mean
 
