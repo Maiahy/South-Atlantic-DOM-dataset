@@ -9,8 +9,8 @@ base_path <- here()
 renv::restore()
 
 before_serrf_path <- file.path(base_path, "3_Output_files")
-serrf_path        <- file.path(base_path, "2_Files_SERRF")
-output_path       <- file.path(base_path, "3_Files_after_cleaning")
+serrf_path        <- file.path(base_path, "4_Files_SERRF")
+output_path       <- file.path(base_path, "5_Files_after_cleaning")
 dir.create(output_path, recursive = TRUE, showWarnings = FALSE)
 
 
