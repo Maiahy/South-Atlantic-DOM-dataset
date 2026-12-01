@@ -27,3 +27,13 @@ Output files:
 * `feature_table_SERRF_RSD20_with_NAs.txt`
 
 Intermediate environments generated during the workflow are stored in the corresponding output folders.
+
+## External function dependency
+
+The preprocessing workflows require the file `2_App_SERRF.R`, originally developed by Sili Fan and contributors:
+
+https://github.com/slfan2013/Shiny-SERRF/tree/master
+
+The version included in this repository was accessed on 2025-08-12 and is reproduced here unchanged in order to ensure long-term reproducibility and traceability of the computational workflow used in this study.
+
+All credit for the development of `2_App_SERRF.R` belongs to Sili Fan and contributors. The file is included solely to facilitate reproducibility of the analyses presented in this repository.

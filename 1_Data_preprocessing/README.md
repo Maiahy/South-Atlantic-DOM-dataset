@@ -1,37 +1,28 @@
 # Data preprocessing
 
-This folder contains the preprocessing workflows used for the South Atlantic DOM metabolomics dataset.
+This folder contains the workflows used for the preprocessing of the South Atlantic DOM metabolomics dataset.
 
 ## Overview
 
-Data preprocessing was performed in two independent steps:
+The data preprocessing consists of three main steps:
 
-1. **Full-scan data preprocessing**, performed locally on a workstation.
-2. **Data-dependent acquisition (DDA) data preprocessing**, performed on a high-performance computing cluster using SLURM.
+1. **Conversion of RAW mass spectrometry files:** Original RAW files are converted into centroided mzML files using ProteoWizard (`msconvert`) and the vendor-supplied peak-picking algorithm. The corresponding R script identifies the RAW files and prepares the conversion command. The resulting mzML files are used as input for the subsequent preprocessing workflows.
 
-The scripts provided in this folder are reproducible but require the preparation of the raw data and metadata folders as indicated in each script.
+2. **Full-scan data preprocessing:** The centroided full-scan data are processed locally using R and XCMS. The workflow includes chromatographic peak detection, retention-time alignment, peak grouping and quality assessment. Further details and instructions are provided in the [`FullMS`](FullMS/) folder.
 
-The raw LC-MS/MS data and associated metadata are publicly available through MetaboLights:
+3. **DDA data preprocessing:** The DDA data are processed independently using a dedicated workflow running on a high-performance computing cluster with SLURM. Further details and instructions are provided in the [`DDA`](DDA/) folder.
 
-https://www.ebi.ac.uk/metabolights/MTBLS14508
+The scripts require the preparation of the input data and metadata folders as described in the respective README files.
 
-## Output
+## RAW file conversion using ProteoWizard
 
-At the end of this preprocessing stage, two independent feature tables are generated:
+Before starting the Full MS and DDA preprocessing workflows, the original RAW mass spectrometry files must be converted into centroided mzML files using ProteoWizard (`msconvert`).
 
-* a feature table corresponding to the Full-scan dataset;
-* a feature table corresponding to the DDA dataset.
+The script `1_Convert_RAW_to_mzML.R` facilitates this step by identifying the RAW files downloaded from MetaboLights, generating a text file containing their absolute paths, and preparing the corresponding ProteoWizard conversion command.
 
-These two datasets are subsequently linked and compared using the workflow available in the folder:
+The conversion uses the vendor-supplied peak-picking algorithm (`peakPicking vendor`) and exports the resulting files in mzML format. The converted files are saved in the `1_Raw_data` directory and serve as input for the subsequent preprocessing workflows.
 
-`2_Correspondance_DDA_fullMS`
-
-## External function dependency
-
-The preprocessing workflows require the file `customFunctions.R`, originally developed by Johannes Rainer as part of the xcms-gnps-tools project:
-
-https://github.com/jorainer/xcms-gnps-tools
-
-The version included in this repository was accessed on 2024-11-07 and is reproduced here unchanged in order to ensure long-term reproducibility and traceability of the computational workflow used in this study.
-
-All credit for the development of `customFunctions.R` belongs to Johannes Rainer and contributors to the xcms-gnps-tools project. The file is included solely to facilitate reproducibility of the analyses presented in this repository.
+Before running the script, users must:
+- Download the original RAW files from MetaboLights and place them in the `MetaboLights files` directory.
+- Specify the local path to the ProteoWizard `msconvert.exe` executable in the script.
+- Run the generated command in the Windows command prompt to perform the conversion.

@@ -2,16 +2,16 @@
 
 ####0) Data loading ####
 
+#To restore the packages used in my manuscript:
+renv::restore()
+
 #Environment:
 library(here)
 library(dplyr)
 library(xcms)
 base_path <- here()
-out_path <- file.path(base_path, "2_Output_files")
-input_path  <- file.path(out_path, "1_Environments")
 output_path <- file.path(base_path, "2_Output_files")
-#dir.create(output_path, recursive = TRUE, showWarnings = FALSE)
-#dir.create(input_path, recursive = TRUE, showWarnings = FALSE)
+input_path  <- file.path(output_path, "1_Environments")
 
 #Load the environment of the study
 load(file.path(input_path, "myEnvironment5_gap_filling_positive1.RData"))

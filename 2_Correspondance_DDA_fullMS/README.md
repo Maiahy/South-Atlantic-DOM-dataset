@@ -10,16 +10,11 @@ https://www.bioconductor.org/packages/release/bioc/vignettes/metabCombiner/inst/
 
 The workflow requires two feature tables generated during the preprocessing step:
 
-* `feature_table_MS1_positive1.txt`
-* `DDAfeature_table_positive1.txt`
+* `MS1_feature_table_positive.txt`
+* `DDAfeature_table_positive.txt`
 
-These files should be placed in the folder:
+These files are directly downloaded in the code. All data are available through MetaboLights (https://www.ebi.ac.uk/metabolights/MTBLS14508).
 
-`1_Input_files`
-
-The raw data and metadata used to generate these feature tables are available through MetaboLights:
-
-https://www.ebi.ac.uk/metabolights/MTBLS14508
 
 ## Output files
 
