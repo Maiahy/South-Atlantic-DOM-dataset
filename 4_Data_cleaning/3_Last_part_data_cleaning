@@ -1,5 +1,5 @@
 
-#Enivronment:
+#Environment:
 
 library(here)
 base_path <- here()
