@@ -5,6 +5,9 @@
 
 ####1) Data Loading ####
 
+#To restore the packages used in my manuscript:
+renv::restore()
+
 #Set the environment:
 library(here)
 base_path <- here()
