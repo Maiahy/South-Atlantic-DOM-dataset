@@ -1090,7 +1090,7 @@ write.table(
 #####8) SERRF processing ####
 
 #To run SERRF in local R:
-#Create a new directory 
+#Create a new directory "4_Files_SERRF", and place the "2_App_SERRF.R" inside.
 #Open the code "2_App_SERRF.R" in RStudio.
 #Then in RStudio, click Run App button.
 #Click Open in Browser. 
