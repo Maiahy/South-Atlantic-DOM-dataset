@@ -1,5 +1,8 @@
 ##### CAMERA ####
 
+# <!> To execute this script you will either need the environment myEnvironment5_gap_filling_positive1.RData 
+# produced during the full-scan XCMS-pre-processing, or to run this script just after the XCMS script.
+
 ####1) Data Loading ####
 
 #Set the environment:
