@@ -1,12 +1,18 @@
 
 #Environment:
 
+
 library(here)
 base_path <- here()
+
+#To restore the packages used in my manuscript:
+renv::restore()
+
 before_serrf_path <- file.path(base_path, "1_Files_before_SERRF")
 serrf_path        <- file.path(base_path, "2_Files_SERRF")
 output_path       <- file.path(base_path, "3_Files_after_cleaning")
 dir.create(output_path, recursive = TRUE, showWarnings = FALSE)
+
 
 #Loading of the packages:
 library(pander)
