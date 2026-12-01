@@ -7,10 +7,8 @@ library(here)
 library(dplyr)
 library(xcms)
 base_path <- here()
-input_path  <- file.path(base_path, "1_Input_files")
 output_path <- file.path(base_path, "2_Output_files")
-#dir.create(output_path, recursive = TRUE, showWarnings = FALSE)
-#dir.create(input_path, recursive = TRUE, showWarnings = FALSE)
+input_path  <- file.path(output_path, "1_Environments")
 
 #Load the environment of the study
 load(file.path(input_path, "myEnvironment5_gap_filling_positive1.RData"))
