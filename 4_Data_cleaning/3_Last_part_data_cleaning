@@ -647,7 +647,7 @@ RSD_summary_after <- RSD_summary_after %>%
 NAs <- read_tsv(
   file.path(
     before_serrf_path,
-    "positions_na"
+    "positions_na.txt"
   )
 )
 
