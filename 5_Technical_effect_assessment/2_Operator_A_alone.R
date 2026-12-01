@@ -28,8 +28,13 @@ library(tidyverse)
 library(readxl)
 library(tidyr)
 library(dplyr)
-library("variancePartition")
 library(janitor)
+library(mdatools)
+library(plotly)
+library(viridis)
+library(vegan)
+library(writexl)
+library(patchwork)
 
 load(
   file.path(
