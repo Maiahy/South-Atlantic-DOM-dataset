@@ -32,9 +32,18 @@ library(tidyr)
 library(dplyr)
 
 # feature table full MS
+options(timeout = 3600)
+download.file(
+  "https://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS14508/FILES/SUPPLEMENTARY_FILES/2_Preprocessed_files/1_Full_MS_dataset/MS1_feature_table_positive.txt",
+  destfile =   file.path(
+    input_path,
+    "MS1_feature_table_positive.txt"
+  ),
+  mode = "wb"
+)
 feature_table_fullMS <- read.table(
   file.path(input_path,
-            "feature_table_MS1_positive1.txt"),
+            "MS1_feature_table_positive.txt"),
   header = TRUE
 )
 colnames(feature_table_fullMS)
@@ -46,9 +55,18 @@ feature_table_fullMS <- feature_table_fullMS %>%
 
 
 # feature table DDA
+options(timeout = 3600)
+download.file(
+  "https://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS14508/FILES/SUPPLEMENTARY_FILES/2_Preprocessed_files/2_DDA_dataset/DDAfeature_table_positive.txt",
+  destfile =   file.path(
+    input_path,
+    "DDAfeature_table_positive.txt"
+  ),
+  mode = "wb"
+)
 feature_table_DDA <- read.table(
   file.path(input_path,
-            "DDAfeature_table_positive1.txt"),
+            "DDAfeature_table_positive.txt"),
   header = TRUE
 )
 colnames(feature_table_DDA)
@@ -268,6 +286,7 @@ combined.table.2 = labelRows(combined.table,
                              balanced = TRUE)
 
 getStats(combined.table.2)
+
 write.table(
   combined.table.2,
   file = file.path(
@@ -279,21 +298,21 @@ write.table(
   sep = "\t"
 )
 
-
+#Create a complete able with all correspondences (including low confidence correspondences)
 combined.table.3 <- combined.table.2[, !grepl("^X", colnames(combined.table.2))]
 table(combined.table.3$labels)
 write.table(combined.table.3,
             file = file.path(out_path,
-                             "CombinedTable_withQuality_Short.txt"),
+                             "MS1_MS2_feature_correspondence_all.txt"),
             row.names = FALSE,
             quote = FALSE,
             sep = "\t")
 
-
+#Create a complete able with high confidence correspondences
 combined.table.4 <- combined.table.3[!combined.table.3$labels %in% c("REMOVE", "CONFLICT"), ]
 write.table(combined.table.4,
             file = file.path(out_path,
-                             "CombinedTable_withQuality_Minimal.txt"),
+                             "MS1_MS2_feature_correspondence_highconfidence.txt"),
             row.names = FALSE,
             quote = FALSE,
             sep = "\t")
