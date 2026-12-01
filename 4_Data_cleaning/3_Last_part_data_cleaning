@@ -8,7 +8,7 @@ base_path <- here()
 #To restore the packages used in my manuscript:
 renv::restore()
 
-before_serrf_path <- file.path(base_path, "2_Environments")
+before_serrf_path <- file.path(base_path, "4_Output_files")
 serrf_path        <- file.path(base_path, "2_Files_SERRF")
 output_path       <- file.path(base_path, "3_Files_after_cleaning")
 dir.create(output_path, recursive = TRUE, showWarnings = FALSE)
