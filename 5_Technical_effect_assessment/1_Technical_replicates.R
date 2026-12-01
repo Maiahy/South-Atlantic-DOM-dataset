@@ -698,17 +698,29 @@ p_mean_latitude
 
 p_mean_evaporation | p_mean_operator | p_mean_latitude
 
-combined_plot <- (p_mean_evaporation | p_mean_operator | p_mean_latitude) +
+#Make a plot:
+combined_plot <- (
+  p_mean_evaporation |
+    p_mean_operator |
+    p_mean_latitude
+) &
+  theme(
+    legend.position = "bottom",
+    legend.box = "horizontal"
+  )
+
+combined_plot <- combined_plot +
   plot_annotation(tag_levels = "a")
 
 ggsave(
   filename = file.path(
-    output_path,"Figure_SX_PCoA_covariants.pdf"),
+    output_path, "Figure_SX_PCoA_covariants.pdf"
+  ),
   plot = combined_plot,
-  width = 12,
+  width = 14,
   height = 5,
   device = cairo_pdf
-)
+) #Note : 2 rows were then artificially created in Adobe Illustrator
 
 
 cor(metadata$ESSENTIAL_event_latitude_N_midpoint,
