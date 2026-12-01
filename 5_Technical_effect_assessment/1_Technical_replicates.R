@@ -3,19 +3,9 @@
 #Environment:
 library(here)
 base_path <- here()
-
-preprocessing_path <- file.path(
-  base_path,
-  "2_Data_preprocessing",
-  "2_Output_files"
-)
-# Expected objects:
-# DM_i5_filtered
-# metadata_samples
-# feature_annotation
-
-input_path  <- file.path(base_path, "6_Data_cleaning", "3_Files_after_cleaning")
-output_path <- file.path(base_path, "7_Data_validation")
+input_path  <- file.path(base_path, "1_Input")
+output_path <- file.path(base_path, "2_Output")
+dir.create(input_path, recursive = TRUE, showWarnings = FALSE)
 dir.create(output_path, recursive = TRUE, showWarnings = FALSE)
 #Loading of the packages:
 
@@ -26,18 +16,54 @@ library(tidyverse)
 library(readxl)
 library(tidyr)
 library(dplyr)
-library("variancePartition")
 library(janitor)
 
-load(file.path(
-  input_path,
-  "myEnvironment2_RSD_after_SERRF.RData"
-))
+#Download the filtered and imputed feature table
+options(timeout = 3600)
+download.file(
+  "https://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS14508/FILES/SUPPLEMENTARY_FILES/5_Processed_files/MS1_feature_table_processed_imputed.txt",
+  destfile =   file.path(
+    input_path,
+    "MS1_feature_table_processed_imputed.txt"
+  ),
+  mode = "wb"
+)
 
+DM_i5_filtered <- fread(
+  file.path(
+    input_path,
+    "MS1_feature_table_processed_imputed.txt"
+  ),
+  sep = "\t",
+  header = TRUE,
+  data.table = FALSE,
+  check.names = FALSE
+)
+
+#Download the metadata
+options(timeout = 3600)
+download.file(
+  "https://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS14508/FILES/SUPPLEMENTARY_FILES/1_Metadata/Metadata.txt",
+  destfile =   file.path(
+    input_path,
+    "Metadata.txt"
+  ),
+  mode = "wb"
+)
+
+metadata_samples <- fread(
+  file.path(
+    input_path,
+    "Metadata.txt"
+  ),
+  sep = "\t",
+  header = TRUE,
+  data.table = FALSE,
+  check.names = FALSE
+)
 
 Metadata_variance_partition <- metadata_samples %>%
   filter(ESSENTIAL_sample_type == "Sample")
-
 #Depth should be a fixed effect = continuous variable
 convert_depth <- function(x) {
   if (grepl("-", x)) {
@@ -86,7 +112,7 @@ feature_table <- feature_table[-1, ]
 feature_table <- as.data.frame(feature_table)
 feature_table <- tibble::rownames_to_column(feature_table, "FeatureId")
 
-#Load RT and filtr features
+#Load RT and filter features
 RT_infos <- read.table(
   file.path(
     preprocessing_path,
@@ -179,9 +205,6 @@ library(plotly)
 library(viridis)
 
 
-
-
-
 ##### Is intra sample > to inter sample ####
 
 # Distance intra-échantillon
@@ -204,8 +227,6 @@ ratio <- mean_intra / inter_dist
 mean_intra
 inter_dist
 ratio
-
-#adonis2(bray_dist ~ ESSENTIAL_sample_id, data = pca_input_surface)
 
 #Where are my outliers? 
 intra_dist %>%
@@ -241,7 +262,6 @@ write_xlsx(
   )
 )
 
-
 colnames(metadata)
 bad_samples_stations = bad_samples_info %>%
   select(sample_id, intra, ESSENTIAL_station_label, project_topical_study_label, Evaporation_status, Code_inlab_operator )
@@ -269,8 +289,7 @@ n_outliers_per_operator = pca_input_surface %>%
     ratio = n_outliers / n_total
   )
 
-
-#What are these outliers in terms of topical study? 
+#Where are these outliers in terms of topical study? 
 
 bad_ratio <- bad_samples_info %>%
   count(project_topical_study_label, name = "n_bad") %>%
@@ -472,9 +491,6 @@ pcoa_df_mean <- left_join(
   by = c("sample_id" = "ESSENTIAL_sample_id")
 )
 
-
-
-# On récupère les coordonnées de référence (non filtré)
 ref <- pcoa_df %>%
   group_by(sample_id) %>%
   summarise(
@@ -483,15 +499,15 @@ ref <- pcoa_df %>%
     .groups = "drop"
   )
 
-# Merge avec la version mean
+# Merge with the mean
 align_df <- pcoa_df_mean %>%
   left_join(ref, by = "sample_id")
 
-# Vérifier le signe via corrélation
+# Check the sign 
 cor_pc1 <- cor(align_df$PCoA1, align_df$ref_PC1, use = "complete.obs")
 cor_pc2 <- cor(align_df$PCoA2, align_df$ref_PC2, use = "complete.obs")
 
-# Flip si nécessaire
+# Flip 
 if (cor_pc1 < 0) {
   pcoa_df_mean$PCoA1 <- -pcoa_df_mean$PCoA1
 }
@@ -502,7 +518,6 @@ if (cor_pc2 < 0) {
 
 
 #pcoa_df_mean
-
 
 eig_vals_mean <- pcoa_res_mean$eig
 eig_vals_mean <- eig_vals_mean[eig_vals_mean > 0]
