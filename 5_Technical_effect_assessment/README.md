@@ -20,7 +20,7 @@ Technical replicate assessment, outlier detection, and comparison of PCoA struct
 
 Evaluation of technical and environmental covariates using only samples processed by operator A.
 
-### Operator_B_alone.R
+### 3_Operator_B_alone.R
 
 Evaluation of technical and environmental covariates using only samples processed by operator B.
 
