@@ -6,6 +6,10 @@
 #https://pietrofranceschi.github.io/Metabolomics_lectures/
 #https://rformassspectrometry.github.io/Metabonaut/articles/a-end-to-end-untargeted-metabolomics.html
 
+# To configure the Bioconductor repositories for this version:
+# install.packages("BiocManager")
+# BiocManager::install(version = "3.22", ask = FALSE)
+
 #To restore the packages used in my manuscript:
 renv::restore()
 
