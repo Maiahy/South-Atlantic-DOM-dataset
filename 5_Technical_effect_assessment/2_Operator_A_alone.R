@@ -2,9 +2,11 @@
 
 #Environment:
 library(here)
-library(dplyr)
-library(data.table)
 base_path <- here()
+
+#To restore the packages used in my manuscript:
+renv::restore()
+
 input_path  <- file.path(base_path, "1_Input")
 output_path <- file.path(base_path, "2_Output")
 dir.create(output_path, recursive = TRUE, showWarnings = FALSE)
