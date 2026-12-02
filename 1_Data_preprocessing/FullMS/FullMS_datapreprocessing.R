@@ -9,6 +9,10 @@
 
 #####1) Packages loading ####
 
+# To configure the Bioconductor repositories for this version:
+# install.packages("BiocManager")
+# BiocManager::install(version = "3.22", ask = FALSE)
+
 #install.packages("BiocManager")
 #BiocManager::install("MsExperiment")
 #dir.create(Sys.getenv("R_LIBS_USER"), recursive = TRUE, showWarnings = FALSE)
